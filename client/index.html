@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.svg">
+  <title>Cyberboard Studio</title>
+  <style>
+    :root { --shell-bg: #1c182c; --shell-ink: #fff4e7; --shell-accent: #ffae93; }
+    :root[data-shell-theme="island"] { --shell-bg: #f6f1df; --shell-ink: #62472e; --shell-accent: #218780; }
+    :root[data-shell-theme="dark"] { --shell-bg: #101113; --shell-ink: #f0f1f4; --shell-accent: #a9afff; }
+    body { margin: 0; background: var(--shell-bg); }
+    .studio-shell-opening {
+      position: fixed; inset: 0; box-sizing: border-box; padding: 24px;
+      display: grid; place-content: center; justify-items: center; gap: 12px;
+      background: var(--shell-bg); color: var(--shell-ink); text-align: center;
+      font: 14px/1.55 -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .studio-shell-opening strong { font-size: 20px; letter-spacing: -.04em; }
+    .studio-shell-opening strong::before {
+      display: inline-block; width: 20px; height: 14px; margin-right: 10px;
+      background: repeating-linear-gradient(100deg, var(--shell-accent) 0 3px, transparent 3px 6px);
+      content: ""; transform: skew(-17deg);
+    }
+    .studio-shell-opening button {
+      color: inherit; background: transparent; border: 1px solid currentColor;
+      border-radius: 8px; font: inherit; padding: 8px 16px; cursor: pointer;
+    }
+  </style>
+  <script>
+    try {
+      const preference = localStorage.getItem('cyberboard-ui-theme');
+      if (preference === 'dark' || preference === 'island') document.documentElement.dataset.shellTheme = preference;
+    } catch (_) {}
+  </script>
+  <script>
+    try {
+      window.__platform__ = JSON.parse('{{{__platform__}}}');
+    } catch (e) {
+      console.error('Failed to parse __platform__', e);
+    }
+  </script>
+</head>
+
+<body>
+  <div id="root"><div class="studio-shell-opening" role="status">
+    <strong>Cyberboard Studio</strong><span>正在打开工作室…</span>
+    <noscript>请启用 JavaScript 后重新打开工作室。</noscript>
+  </div></div>
+  <script type="module" src="/client/src/index.tsx"></script>
+</body>
+
+</html>

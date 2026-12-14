@@ -1,0 +1,25 @@
+#miamiGarage {
+  width: min(980px, calc(100vw - 24px)); max-width: none; max-height: 90dvh;
+  box-sizing: border-box; overflow: auto; padding: clamp(18px, 3vw, 36px); color: #fff6eb;
+  background: linear-gradient(128deg, #24263d, #231a32 68%); border: 1px solid #8b5478;
+  border-top: 4px solid #ff907b; border-radius: 14px; box-shadow: 0 20px 80px #080b15b0;
+}
+#miamiGarage::backdrop { background: #080a16cc; }
+#miamiGarage [hidden] { display: none !important; }
+.garage-title, .garage-views, .garage-transport, .garage-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.garage-title { justify-content:space-between; margin-bottom:20px; }
+.garage-title h2 { font: 800 clamp(24px, 4vw, 40px)/1.1 -apple-system, sans-serif; margin:4px 0; }
+.garage-title small { font: bold 12px/1.4 ui-monospace, monospace; letter-spacing:.13em; color:#ffa9ba; }
+.garage-grid { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(200px,.8fr); gap:22px; }
+.garage-display { min-width:0; }
+#garageKeyboard { width:100%; height:clamp(145px,22vw,286px); margin:10px 0; overflow:hidden; border-radius:10px; background:radial-gradient(ellipse at 48% 70%,#51435f,#172137); }
+.garage-controls { display:flex; flex-direction:column; gap:14px; min-width:0; margin:0; padding:0; border:none; }
+.garage-controls label { display:grid; gap:4px; color:#eedce7; font-size:13px; font-weight:600; }
+.garage-controls input,.garage-controls select { width:100%; box-sizing:border-box; padding:8px 12px; min-height:38px; border:1px solid #7b6584; border-radius:7px; color:#fff6eb; background-color:#211e33; }
+.garage-controls input[aria-invalid=true] { border-color:#ffa084; }
+.garage-views button[aria-pressed=true] { color:#192d30; background:#8fe0d8; border-color:#8fe0d8; }
+.garage-transport input { flex:1; min-width:80px; }
+#garageMoment { display:block; color:#c3bbcd; margin-top:6px; min-height:1.35em; font-size:12px; }
+.garage-actions { justify-content:flex-end; margin-top:14px; padding-top:14px; border-top:1px solid #514053; }
+#garageStatus { margin-right:auto; color:#ffcab8; font-size:13px; }
+@media(max-width:700px){ .garage-grid {grid-template-columns:minmax(0,1fr);gap:15px;} #miamiGarage {max-height:94dvh;} }

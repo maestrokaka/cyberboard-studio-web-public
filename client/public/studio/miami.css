@@ -1,0 +1,821 @@
+:root[data-ui-theme="miami"] {
+  --miami-coast-art: url("assets/miami/miami-hero.webp");
+  --miami-sunset-poster: url("assets/miami/miami-sunset.webp");
+  --miami-ocean-poster: url("assets/miami/miami-ocean.webp");
+  --miami-midnight-poster: url("assets/miami/miami-midnight.webp");
+}
+/* Midnight-blue controls frame the sunset artwork. The actual LED pixels
+   and photographs are always drawn by the unfiltered preview renderer. */
+:root[data-ui-theme="miami"] {
+  color-scheme: dark;
+  --canvas: #101224;
+  --surface: #1a1c32;
+  --panel: #24263e;
+  --hover: #2e304c;
+  --border: #373950;
+  --strong: #555870;
+  --text: #fff8f0;
+  --muted: #c1bfd0;
+  --subtle: #a4a4bb;
+  --accent: #ff947f;
+  --accent-hover: #ffb29c;
+  --success: #7ae0bc;
+  --miami-sea: #83e5db;
+  --miami-sea-border: #497775;
+  --miami-sea-surface: #20373f;
+  --miami-sunset: #ffae8d;
+  --miami-dusk: #e0a3cf;
+  --miami-ink: #241a30;
+  --miami-stage: radial-gradient(ellipse at 74% 72%, #2e3649, transparent 58%),
+    linear-gradient(130deg, #24283c, #363047 60%, #312b40);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei UI", sans-serif;
+  accent-color: var(--miami-sea);
+}
+
+:root[data-ui-theme="miami"] body {
+  background: radial-gradient(ellipse at 98% 0%, #302037 0%, transparent 53%),
+    radial-gradient(ellipse at 14% 100%, #142d38 0%, transparent 44%), var(--canvas);
+}
+
+:root[data-ui-theme="miami"] .sidebar {
+  background: linear-gradient(167deg, #26243d 0%, #1a1d32 37%, #182b35 100%);
+  border-inline-end-color: #414058;
+}
+
+:root[data-ui-theme="miami"] .brand {
+  color: var(--text);
+  letter-spacing: -.045em;
+}
+
+:root[data-ui-theme="miami"] .brand > div > span {
+  color: var(--miami-sea);
+  font-weight: 650;
+  letter-spacing: .23em;
+}
+
+:root[data-ui-theme="miami"] .nav-group-label {
+  color: var(--subtle);
+  font-weight: 600;
+}
+
+:root[data-ui-theme="miami"] .sidebar .nav-item {
+  color: #d4d1df;
+  border-radius: 9px;
+}
+
+:root[data-ui-theme="miami"] .sidebar .nav-item:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+:root[data-ui-theme="miami"] .sidebar .nav-item.active {
+  color: #fff1e9;
+  border-color: #84586d;
+  background: linear-gradient(100deg, #53354a, #373047);
+  box-shadow: inset 3px 0 0 var(--accent);
+  font-weight: 650;
+}
+
+:root[data-ui-theme="miami"] .nav-item.active .classic-icon {
+  color: var(--miami-sunset);
+}
+
+:root[data-ui-theme="miami"] .nav-badge {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+:root[data-ui-theme="miami"] .device-mini {
+  background: #212d3a;
+  border-color: #46535e;
+  border-radius: 11px;
+}
+
+:root[data-ui-theme="miami"] .app-header {
+  background: linear-gradient(100deg, #191b2f, #252239);
+  border-bottom-color: #484054;
+}
+
+:root[data-ui-theme="miami"] .breadcrumb b {
+  color: var(--text);
+  font-weight: 650;
+}
+
+:root[data-ui-theme="miami"] .browser-edition-badge {
+  color: var(--miami-sea);
+  background: #1c303a;
+  border-color: #3e565e;
+}
+
+:root[data-ui-theme="miami"] .statusbar {
+  color: var(--subtle);
+  background: #171a2b;
+}
+
+:root[data-ui-theme="miami"] :is(.eyebrow, .support-kicker) {
+  font: 650 10px/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .15em;
+  color: var(--miami-sea);
+}
+
+:root[data-ui-theme="miami"] :is(.page-heading h1, .conversation-heading h1, .section-heading h1) {
+  color: var(--text);
+  letter-spacing: -.035em;
+  font-weight: 730;
+}
+
+:root[data-ui-theme="miami"] :is(.creation-chat, .creation-result, .settings-card, .library-card,
+  .configuration-panel, .preview-panel, .r6-audio-card, .r6-audio-connection,
+  .r6-keymap-advanced, .appearances-page .appearance-card) {
+  border-radius: 15px;
+  border-color: var(--border);
+  background-color: var(--surface);
+}
+
+:root[data-ui-theme="miami"] :is(.conversation-heading, .chat-compose, .preview-toolbar,
+  .preview-footnote, .preview-main, .model-config-layout, .inspector, .support-payment) {
+  background-color: var(--surface);
+}
+
+:root[data-ui-theme="miami"] :is(.preview-photo-note, .preview-angle-label, .preview-photo-source,
+  .preview-selects select, .appearance-name, .range-labels, .track-meta, .preview-footnote,
+  .design-stats, .inspector-note, .inspector-note span, .composer-hint, .slot-meta,
+  .slot-heading > span, .slot-title span, .inspector-section p) {
+  color: var(--muted);
+}
+
+:root[data-ui-theme="miami"] :is(.button, select, input[type="search"], input[type="number"],
+  input[type="text"], .play-button, .theme-option) {
+  border-color: var(--strong);
+  background-color: var(--panel);
+  color: var(--text);
+}
+
+:root[data-ui-theme="miami"] .button {
+  border-radius: 8px;
+  font-weight: 580;
+}
+
+:root[data-ui-theme="miami"] .button:hover:not(:disabled) {
+  border-color: #87829c;
+  background-color: var(--hover);
+}
+
+:root[data-ui-theme="miami"] .button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--miami-ink);
+  font-weight: 700;
+}
+
+:root[data-ui-theme="miami"] .button.primary:hover:not(:disabled) {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+:root[data-ui-theme="miami"] .button:disabled {
+  opacity: .55;
+  box-shadow: none;
+}
+
+:root[data-ui-theme="miami"] .managed-model-badge:disabled {
+  border-color: var(--border);
+  background-color: transparent;
+  color: var(--muted);
+  opacity: 1;
+}
+
+:root[data-ui-theme="miami"] :is(button, select, textarea, input, a, summary):focus-visible {
+  outline: 2px solid var(--miami-sea);
+  outline-offset: 2px;
+}
+
+:root[data-ui-theme="miami"] input[type="range"] {
+  accent-color: var(--miami-sea);
+}
+
+:root[data-ui-theme="miami"] .segmented {
+  background: #151829;
+  border-color: var(--border);
+}
+
+:root[data-ui-theme="miami"] :is(.segmented button.selected, .r6-audio-choice[aria-pressed="true"],
+  .conversation-version.selected, .conversation-history-item.selected, .appearance-card.selected,
+  .appearances-page .appearance-card.selected, .workbench-slot-section .slot-card.selected,
+  .keymap-page .binding-cell.selected, .keymap-page .key-button.selected) {
+  color: #e4fffa;
+  background: var(--miami-sea-surface);
+  border-color: var(--miami-sea-border);
+  box-shadow: none;
+}
+
+:root[data-ui-theme="miami"] .appearance-card.selected::before,
+:root[data-ui-theme="miami"] .keymap-page .key-button.key-changed::after {
+  background: var(--miami-sea);
+}
+
+:root[data-ui-theme="miami"] .appearances-page .appearance-name,
+:root[data-ui-theme="miami"] .preview-appearance-name {
+  color: var(--text);
+}
+
+:root[data-ui-theme="miami"] .appearances-page .appearance-card:hover:not(.selected) {
+  background: var(--panel);
+  border-color: var(--strong);
+}
+
+:root[data-ui-theme="miami"] :is(.chat-preview-stage, .chat-preview-empty,
+  .appearances-page .appearance-visual, .appearances-page .appearance-preview,
+  .photo-stage, .photo-stage:has(.keyboard-isolated), .chat-compare-grid > div > div) {
+  background: var(--miami-stage);
+}
+
+:root[data-ui-theme="miami"] .chat-preview-empty > span {
+  color: var(--miami-sunset);
+}
+
+:root[data-ui-theme="miami"] .conversation-message p {
+  color: #f0eaf3;
+}
+
+:root[data-ui-theme="miami"] .conversation-message.user {
+  background: #30263d;
+  border-color: #594054;
+}
+
+:root[data-ui-theme="miami"] .conversation-message.error {
+  background: #38232f;
+  border-color: #865365;
+}
+
+:root[data-ui-theme="miami"] .conversation-message.error p {
+  color: #ffd0ce;
+}
+
+:root[data-ui-theme="miami"] :is(.conversation-output, .conversation-version,
+  .conversation-history, .chat-more-tools[open] > div, .composer-advanced-content,
+  .preview-note-detail .preview-photo-note, .toast) {
+  background-color: var(--panel);
+}
+
+:root[data-ui-theme="miami"] .conversation-version.selected {
+  background-color: var(--miami-sea-surface);
+}
+
+:root[data-ui-theme="miami"] :is(.conversation-output:hover, .conversation-history-item:hover) {
+  background-color: var(--hover);
+}
+
+:root[data-ui-theme="miami"] .chat-compose-box {
+  background: #171a2e;
+  border-color: var(--strong);
+  border-radius: 12px;
+}
+
+:root[data-ui-theme="miami"] .chat-compose-box:focus-within {
+  border-color: var(--miami-sea);
+}
+
+:root[data-ui-theme="miami"] .chat-compose textarea {
+  color: var(--text);
+  outline: none;
+}
+
+:root[data-ui-theme="miami"] :is(textarea, input)::placeholder {
+  color: var(--subtle);
+}
+
+:root[data-ui-theme="miami"] .keymap-page .keymap-panel {
+  background: linear-gradient(150deg, #28283d, #141a2b);
+}
+
+:root[data-ui-theme="miami"] .keymap-page .key-button {
+  background: #31334a;
+  color: var(--text);
+}
+
+:root[data-ui-theme="miami"] .keymap-page .key-button:hover {
+  background: var(--hover);
+  border-color: var(--miami-sea-border);
+}
+
+:root[data-ui-theme="miami"] .keymap-page .key-button.selected {
+  background: var(--miami-sea-surface);
+  border-color: var(--miami-sea);
+}
+
+:root[data-ui-theme="miami"] .support-story {
+  background: linear-gradient(140deg, #29233a, var(--surface) 70%);
+}
+
+:root[data-ui-theme="miami"] :is(.support-email-arrow, .retry-model-notice,
+  .retry-model-notice .text-button) {
+  color: var(--miami-sunset);
+}
+
+:root[data-ui-theme="miami"] .support-email {
+  border-color: var(--strong);
+  color: var(--miami-sea);
+}
+
+:root[data-ui-theme="miami"] .support-email:hover {
+  border-color: var(--miami-sea);
+}
+
+/* The Miami swatch is also visible from the two existing themes. */
+.theme-swatch-miami {
+  background: linear-gradient(145deg, #3f3355 12%, #352a46 53%, #1f3a47 100%);
+  border: 1px solid #705569;
+}
+
+.theme-swatch-miami > i {
+  background: #232438;
+  border: 1px solid #605567;
+}
+
+.theme-swatch-miami b {
+  background: linear-gradient(160deg, #807096, #e99491 47%, #36465e 48%, #24394a);
+}
+
+.theme-swatch-miami b::after {
+  background: #ff947f;
+}
+
+.theme-swatch-miami em {
+  background: linear-gradient(172deg, #374f60, #736382 52%, #252a40 53%);
+}
+
+@media (min-width: 701px) {
+  .theme-options:has([data-theme="miami"]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 940px;
+  }
+}
+
+:root[data-ui-theme="miami"] .theme-option[aria-pressed="true"] {
+  border-color: var(--miami-sea);
+  box-shadow: inset 0 0 0 1px var(--miami-sea);
+}
+
+@media (min-width: 1001px) {
+  :root[data-ui-theme="miami"] .app-shell {
+    grid-template-columns: clamp(177px, 13.4vw, 215px) minmax(0, 1fr);
+  }
+
+  :root[data-ui-theme="miami"] .sidebar .nav-item {
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 720px) {
+  :root[data-ui-theme="miami"] .sidebar .nav-item.active {
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+
+  :root[data-ui-theme="miami"] .app-header {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 6px;
+    padding-block: 7px;
+  }
+
+  :root[data-ui-theme="miami"] .header-actions {
+    gap: 6px;
+  }
+
+  :root[data-ui-theme="miami"] .browser-edition-badge {
+    display: none;
+  }
+
+  :root[data-ui-theme="miami"] .keymap-page .binding-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :root[data-ui-theme="miami"] .r6-hold-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The city guide has three recurring materials: a cut motel sign, the
+   horizontal neon tube, and the dark recessed face of a radio console. */
+.miami-brand-plaque,
+.miami-group-label {
+  display: none;
+}
+
+:root[data-ui-theme="miami"] {
+  --district-coral: #ff797e;
+  --district-pink: #ff69a7;
+  --district-sand: #ffd6a1;
+  --district-line: linear-gradient(90deg, #ffa56c 0%, #ff639c 49%, #a875e2 76%, transparent 100%);
+}
+
+:root[data-ui-theme="miami"] .brand > :not(.miami-brand-plaque),
+:root[data-ui-theme="miami"] .original-group-label {
+  display: none;
+}
+
+:root[data-ui-theme="miami"] .miami-group-label {
+  display: inline;
+}
+
+:root[data-ui-theme="miami"] .brand {
+  display: block;
+  padding: 0 0 22px;
+}
+
+:root[data-ui-theme="miami"] .miami-brand-plaque {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 66px;
+  padding: 5px 7px 9px;
+  background: linear-gradient(130deg, #ffa76b, #a54e80 52%, #483049 72%, #f17c9a);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+:root[data-ui-theme="miami"] .miami-brand-plaque::before {
+  content: '';
+  z-index: -1;
+  position: absolute;
+  inset: 1px;
+  clip-path: inherit;
+  background: linear-gradient(112deg, #322239, #1d1930 59%, #4a2741);
+}
+
+:root[data-ui-theme="miami"] .miami-brand-plaque::after {
+  content: '';
+  position: absolute;
+  height: 3px;
+  inset: auto 12px 5px;
+  border-block: 1px solid #c96c8c;
+  opacity: .7;
+}
+
+:root[data-ui-theme="miami"] .miami-brand-plaque svg {
+  flex: 0 0 clamp(39px, 3.8vw, 60px);
+  width: clamp(39px, 3.8vw, 60px);
+  height: auto;
+}
+
+:root[data-ui-theme="miami"] .miami-brand-type {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  color: #fff1dd;
+  white-space: nowrap;
+}
+
+:root[data-ui-theme="miami"] .miami-brand-type b {
+  font: italic 700 clamp(23px, 1.82vw, 30px)/1 "Snell Roundhand", "Brush Script MT", Georgia, serif;
+  letter-spacing: -.075em;
+  text-shadow: 1px 1px #bb426a;
+}
+
+:root[data-ui-theme="miami"] .miami-brand-type small {
+  color: #f6cfa9;
+  font: 700 8px/1.25 Arial, sans-serif;
+  letter-spacing: .13em;
+}
+
+:root[data-ui-theme="miami"] .sidebar {
+  background: radial-gradient(ellipse at 115% 18%, #492943 0%, transparent 44%),
+    linear-gradient(172deg, #281c36, #1d2034 49%, #152933);
+  border-inline-end: 1px solid #624357;
+}
+
+:root[data-ui-theme="miami"] .nav-group-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f0bdad;
+}
+
+:root[data-ui-theme="miami"] .nav-group-label::after {
+  content: '';
+  width: 26px;
+  height: 4px;
+  border-block: 1px solid #995a73;
+}
+
+:root[data-ui-theme="miami"] .sidebar .nav-item {
+  border-radius: 3px 8px 3px 8px;
+}
+
+:root[data-ui-theme="miami"] .sidebar .nav-item.active {
+  background: linear-gradient(105deg, #623449 0%, #4f2947 66%, #36273f 100%);
+  border-color: #b46280;
+  box-shadow: inset 3px 0 #ff936b;
+}
+
+:root[data-ui-theme="miami"] .sidebar .nav-item.active .classic-icon {
+  color: #ffc98b;
+}
+
+:root[data-ui-theme="miami"] .app-header {
+  background:
+    linear-gradient(90deg, #e0758b, #c65e92 27%, #614771 55%, #345d6b) bottom / 100% 1px no-repeat,
+    linear-gradient(115deg, #221c32, #302136 68%, #232337);
+  border-bottom: 0;
+}
+
+:root[data-ui-theme="miami"] .breadcrumb > b {
+  font-weight: 750;
+  color: #fce0ca;
+}
+
+/* Distinct route headings keep their real page name and description. */
+:root[data-ui-theme="miami"] .content-page > .page-heading,
+:root[data-ui-theme="miami"] #page-workbench .creative-area > .section-heading {
+  position: relative;
+  isolation: isolate;
+  padding: 0 0 16px;
+  background: var(--district-line) left bottom / min(380px, 82%) 2px no-repeat;
+}
+
+:root[data-ui-theme="miami"] .content-page > .page-heading::after,
+:root[data-ui-theme="miami"] #page-workbench .creative-area > .section-heading::after {
+  content: '';
+  position: absolute;
+  inset: auto auto -4px 0;
+  width: min(100px, 34%);
+  height: 2px;
+  background: repeating-linear-gradient(110deg, #f4a378 0 6px, transparent 6px 10px);
+  pointer-events: none;
+}
+
+:root[data-ui-theme="miami"] .content-page > .page-heading .eyebrow,
+:root[data-ui-theme="miami"] #page-workbench .creative-area > .section-heading .eyebrow {
+  color: #ffb295;
+  letter-spacing: .19em;
+}
+
+:root[data-ui-theme="miami"] .content-page > .page-heading h1,
+:root[data-ui-theme="miami"] #page-workbench .creative-area > .section-heading h1 {
+  display: inline-block;
+  max-width: 100%;
+  padding-inline-end: .1em;
+  color: #fff0d1;
+  font-weight: 880;
+  font-size: clamp(27px, 2.25vw, 40px);
+  line-height: 1.22;
+  letter-spacing: -.052em;
+  text-shadow: 2px 2px #733a5a;
+  transform: skewX(-7deg);
+  transform-origin: left bottom;
+  overflow-wrap: anywhere;
+}
+
+:root[data-ui-theme="miami"] #page-workbench .creative-area > .section-heading {
+  padding-bottom: 10px;
+}
+
+:root[data-ui-theme="miami"] #page-workbench .creative-area > .section-heading h1 {
+  font-size: clamp(24px, 1.9vw, 34px);
+}
+
+:root[data-ui-theme="miami"] #page-workbench .preview-panel,
+:root[data-ui-theme="miami"] #page-workbench .inspector,
+:root[data-ui-theme="miami"] .library-card {
+  border: 1px solid #634960;
+  border-radius: 4px 16px 5px 16px;
+  background-color: #211e33;
+}
+
+:root[data-ui-theme="miami"] #page-workbench .preview-main > .preview-toolbar {
+  background:
+    repeating-linear-gradient(115deg, #6f576a 0 2px, transparent 2px 5px) right 12px center / 17px 8px no-repeat,
+    linear-gradient(105deg, #443047, #252338 63%, #283640);
+  color: var(--text);
+  border-bottom: 1px solid #69485b;
+  padding-inline-end: 37px;
+}
+
+:root[data-ui-theme="miami"] #page-workbench .preview-main > .photo-stage {
+  background:
+    radial-gradient(ellipse at 32% 68%, #71485c4f, transparent 57%),
+    radial-gradient(ellipse at 83% 25%, #32636b4d, transparent 54%),
+    linear-gradient(148deg, #212438, #3b3145 70%, #202939);
+}
+
+:root[data-ui-theme="miami"] #page-workbench .preview-main > .playback {
+  border-top: 1px solid #505267;
+  background: linear-gradient(100deg, #2b293c, #212337);
+}
+
+:root[data-ui-theme="miami"] #page-workbench .play-button {
+  border: 1px solid #76bcbd;
+  background: #19363e;
+  color: #b9fff0;
+}
+
+:root[data-ui-theme="miami"] #page-workbench .inspector {
+  border-radius: 12px 3px 12px 3px;
+  background: linear-gradient(160deg, #2c2339, #1c2032 62%, #1a2932);
+}
+
+:root[data-ui-theme="miami"] #page-workbench .inspector .assign-section {
+  background: #182632;
+  border-top-color: #3d5b65;
+}
+
+:root[data-ui-theme="miami"] #page-workbench .slot-heading h2,
+:root[data-ui-theme="miami"] .library-info h3 {
+  color: #ffe1bd;
+  font-weight: 740;
+}
+
+:root[data-ui-theme="miami"] .workbench-slot-section .slot-card {
+  border-radius: 3px 10px 3px 10px;
+}
+
+:root[data-ui-theme="miami"] .library-art {
+  border-bottom: 1px solid #735068;
+  background:
+    repeating-linear-gradient(115deg, #855e7d 0 2px, transparent 2px 5px) right 13px top 8px / 30px 4px no-repeat,
+    linear-gradient(90deg, #fb9879, #ce5da6 46%, #59cac2) left top / 100% 2px no-repeat,
+    linear-gradient(145deg, #403044, #202334 65%, #293941);
+}
+
+:root[data-ui-theme="miami"] .library-card:has([data-library-thumb="gta-vi-sunset"]) {
+  border-color: #b87569;
+}
+
+:root[data-ui-theme="miami"] .library-card:has([data-library-thumb="gta-vi-ocean-drive"]) {
+  border-color: #5c9696;
+}
+
+:root[data-ui-theme="miami"] .library-card:has([data-library-thumb="gta-vi-midnight"]) {
+  border-color: #91658e;
+}
+
+:root[data-ui-theme="miami"] .library-art canvas {
+  border-radius: 3px;
+}
+
+:root[data-ui-theme="miami"] .library-info .palette {
+  gap: 3px;
+}
+
+:root[data-ui-theme="miami"] .library-info .color-chip {
+  border-radius: 2px;
+}
+
+:root[data-ui-theme="miami"] .library-footer {
+  border-top: 1px solid #4c3c53;
+  padding-top: 9px;
+}
+
+@media (min-width: 721px) and (max-height: 715px) {
+  :root[data-ui-theme="miami"] .sidebar {
+    overflow-y: auto;
+    padding-top: 12px;
+    scrollbar-width: thin;
+  }
+
+  :root[data-ui-theme="miami"] .brand {
+    padding-bottom: 11px;
+  }
+
+  :root[data-ui-theme="miami"] .miami-brand-plaque {
+    min-height: 50px;
+  }
+}
+
+@media (max-width: 720px) {
+  :root[data-ui-theme="miami"] .sidebar .brand,
+  :root[data-ui-theme="miami"] .sidebar .nav-group-label {
+    display: none;
+  }
+
+  :root[data-ui-theme="miami"] .sidebar {
+    border-inline-end: 0;
+  }
+
+  :root[data-ui-theme="miami"] .sidebar .nav-item.active {
+    box-shadow: inset 0 -2px #ff966b;
+  }
+
+  :root[data-ui-theme="miami"] .content-page > .page-heading {
+    padding-bottom: 12px;
+  }
+
+  :root[data-ui-theme="miami"] #page-workbench .preview-main > .preview-toolbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding-inline-end: 10px;
+    background: #332c40;
+  }
+}
+
+@media (forced-colors: active) {
+  :root[data-ui-theme="miami"] .miami-brand-type b {
+    color: CanvasText;
+    text-shadow: none;
+  }
+}
+
+
+.studio-topbar { display: none; }
+
+:root[data-ui-theme="miami"] .app-shell {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+}
+
+:root[data-ui-theme="miami"] .app-shell > .sidebar,
+:root[data-ui-theme="miami"] .main-shell:has(#page-create.active.miami-first-conversation, #page-library.active) > :is(.app-header, .statusbar) {
+  display: none;
+}
+
+:root[data-ui-theme="miami"] .studio-topbar {
+  display: block;
+  z-index: 12;
+  position: relative;
+  color: #fff5e6;
+  background: #201624;
+  border-bottom: 1px solid #604051;
+}
+
+.studio-topbar-inner {
+  max-width: 1600px;
+  min-height: 62px;
+  margin-inline: auto;
+  padding: 0 clamp(16px, 3.5vw, 64px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+.studio-wordmark { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.studio-wordmark img { width: 32px; height: 32px; object-fit: contain; }
+.studio-wordmark span { font: 800 17px/1 Arial, sans-serif; letter-spacing: -.06em; }
+.studio-wordmark i { margin-left: 3px; color: #ffbdad; font: italic 18px/1 Georgia, serif; }
+
+#studioNav { display: flex; align-items: center; gap: 5px; }
+#studioNav button, #studioNav summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  min-height: 40px;
+  padding: 0 14px;
+  background: none;
+  color: #e8d8e3;
+  line-height: 1.25;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#studioNav button:hover, #studioNav summary:hover { background: #372538; color: #ffefe1; }
+#studioNav button.active { border-color: #785464; background: #402d3c; color: #ffcdba; }
+#studioNav :focus-visible { outline: 2px solid #74e5d3; outline-offset: 2px; }
+#studioTools { position: relative; }
+#studioTools summary { list-style: none; gap: 8px; }
+#studioTools summary::-webkit-details-marker { display: none; }
+#studioTools summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+#studioTools[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.studio-tools-panel {
+  position: absolute;
+  inset: calc(100% + 5px) 0 auto auto;
+  display: grid;
+  width: 178px;
+  max-height: 70dvh;
+  overflow: auto;
+  padding: 6px;
+  background: #291e2e;
+  border: 1px solid #765565;
+  border-radius: 8px;
+  box-shadow: 0 10px 35px #120b1a66;
+}
+#studioTools .studio-tools-panel button { justify-content: start; }
+@media (max-width: 665px) {
+  .studio-topbar-inner { min-height: 50px; padding-inline: 10px; gap: 4px; }
+  .studio-wordmark { gap: 0; }
+  .studio-wordmark img { width: 28px; height: 28px; }
+  .studio-wordmark span { display: none; }
+  #studioNav { gap: 0; }
+  #studioNav button, #studioNav summary { padding-inline: clamp(6px, 2vw, 12px); font-size: 13px; }
+}
