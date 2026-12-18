@@ -63,6 +63,91 @@ def light_center(frame):
     return sum(columns) / len(columns)
 
 
+class FlashLightingTests(unittest.TestCase):
+    def test_flash_uses_real_frame_interval_and_separates_meteors_from_rain(self):
+        for ms, pose, blink in ((50, 12, 3), (30, 20, 5)):
+            data = request(None, "both", brief="像素眼眨眼", frameCount=100, speedMs=ms)
+            system = creative_messages(data)[0]["content"]
+            self.assertIn(f"至少{pose}帧", system)
+            self.assertIn(f"闭合约{blink}帧", system)
+        data["brief"] = "流星雨"
+        system = creative_messages(data)[0]["content"]
+        self.assertIn("亮核", system)
+        self.assertNotIn("雨景：", system)
+        self.assertIn("wave.phase单位是周期", system)
+        self.assertNotIn("眼睑", system)
+        data["ai"]["model"] = "MiniMax-M4"
+        self.assertNotIn("wave.phase单位是周期", creative_messages(data)[0]["content"])
+
+    def test_missing_motion_repaired_per_track(self):
+        good = recipe(100, 40)
+        good["scenes"][0].update(top=[scan("#00FFFF")], keys=[scan("#FF8000")])
+        for brief, field, layers, label in (
+                ("单色扫光", "top", [{"kind": "solid", "color": "#00FFFF"}], "顶屏"),
+                ("像素眼眨眼", "top", [{"kind": "bitmap", "rows": ["111"]}], "顶屏"),
+                ("蓝色流星，轴灯同步", "keys", [], "轴灯"),
+                ("蓝色流星轴灯跟随", "keys", [{"kind": "solid", "color": "#FF8000"}], "轴灯")):
+            with self.subTest(brief=brief):
+                bad = copy.deepcopy(good)
+                bad["scenes"][0][field] = layers
+                opener = FixtureOpener(bad, good)
+                result = generate(request(None, "both", brief=brief, frameCount=100, speedMs=40), opener=opener)
+                self.assertTrue(result["repaired"])
+                self.assertEqual(result["design"]["ai"]["promptVersion"], 11)
+                self.assertIn(label + "整段没有可见变化", opener.requests[1]["messages"][-1]["content"])
+
+    def test_explicit_static_off_and_negation_do_not_force_motion(self):
+        for brief in ("顶屏静态，轴灯扫光", "不要眨眼，轴灯扫光", "保留固定画面，轴灯扫光"):
+            response = recipe(100, 40)
+            response["scenes"][0]["keys"] = [scan("#FF8000")]
+            result = generate(request(None, "both", brief=brief, frameCount=100, speedMs=40),
+                              opener=FixtureOpener(response))
+            self.assertFalse(result["repaired"])
+        response = recipe(100, 40, keys=None)
+        response["scenes"][0]["top"] = [scan("#00FFFF")]
+        for brief in ("扫光，轴灯不要跟随", "蓝色流星，关闭轴灯", "只要顶屏扫光"):
+            self.assertFalse(generate(request(None, "both", brief=brief, frameCount=100, speedMs=40),
+                                      opener=FixtureOpener(response))["repaired"])
+
+    def test_scoped_patch_keeps_static_top_and_original_timing(self):
+        original = recipe(100, 40)
+        base = compile_recipe(original)
+        patch = {"version": 1, "changes": [{"scene": 0, "target": "keys", "layers": [scan("#FFAA00")]}]}
+        opener = FixtureOpener(patch)
+        revised = generate(request(base, "keys", baseRecipe=original, brief="只把轴灯改成金色扫光"),
+                           opener=opener)["design"]
+        system = opener.requests[0]["messages"][0]["content"]
+        self.assertIn("补丁JSON Schema", system)
+        self.assertNotIn("配方JSON Schema", system)
+        self.assertIn("仍需保留的层", system)
+        self.assertEqual(revised["frames"], base["frames"])
+        self.assertNotEqual(revised["keyframes"], base["keyframes"])
+        self.assertEqual(revised["speed_ms"], base["speed_ms"])
+
+    def test_requested_seamless_motion_cannot_teleport_back_across_the_board(self):
+        original = recipe(100, 40)
+        original["scenes"][0]["top"] = [scan("#00FFFF")]
+        looping = copy.deepcopy(original)
+        looping["scenes"][0]["top"] = [{"kind": "wave", "color": "#00FFFF", "frequency": 1,
+                                         "power": 6, "phase": {"from": 0, "to": 1}}]
+        opener = FixtureOpener(original, looping)
+        result = generate(request(None, "both", brief="无缝向右扫光", frameCount=100, speedMs=40), opener=opener)
+        self.assertTrue(result["repaired"])
+        self.assertEqual(result["design"]["frames"][0], result["design"]["frames"][-1])
+
+    def test_failed_motion_repair_stops_after_two_calls(self):
+        unlit = recipe(100, 40, keys=None)
+        unlit["scenes"][0]["top"] = [scan("#00FFFF")]
+        opener = FixtureOpener(unlit, unlit)
+        data = request(None, "both", brief="青色扫光，轴灯跟随", frameCount=100, speedMs=40)
+        with self.assertRaises(AIError) as error:
+            generate(data, opener=opener)
+        self.assertEqual(error.exception.code, "ai_quality_failed")
+        self.assertEqual(len(opener.requests), 2)
+        data["ai"]["model"] = "MiniMax-M4"
+        self.assertFalse(generate(data, opener=FixtureOpener(unlit))["repaired"])
+
+
 class NewCompositionTests(unittest.TestCase):
     def compile_prompt(self, brief, response):
         opener = FixtureOpener(response)
