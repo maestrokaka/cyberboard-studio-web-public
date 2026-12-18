@@ -72,7 +72,8 @@ async function main() {
   process.env.MINIMAX_API_KEY = 'synthetic-test-key';
   const health = await service.health();
   assert.equal(health.configured, true);
-  assert.equal(health.model, 'MiniMax-M4');
+  assert.equal(health.provider, 'minimax');
+  assert.equal(health.model, 'DeepSeek-Flash');
   assert.equal(JSON.stringify(health).includes('synthetic-test-key'), false);
 
   const first = await service.start('user-a', request('cancel-me'));
@@ -90,7 +91,7 @@ async function main() {
   assert.equal(success.status, 'completed');
   assert.deepEqual(success.result, {
     receivedKey: true, inheritedKey: false, provider: 'minimax',
-    model: 'MiniMax-M4', baseUrl: 'https://api.minimax.cn/v1',
+    model: 'DeepSeek-Flash', baseUrl: 'https://api.minimax.cn/v1',
   });
   assert.equal(JSON.stringify(success).includes('synthetic-test-key'), false);
   success.result.receivedKey = false;

@@ -125,7 +125,7 @@
    return true;
   }
   function switchConversation(id){if(busy())return false;const c=state.conversations.find(item=>item.id===id);if(!c)return false;miamiView='editor';state.activeConversationId=id;retryTarget=null;closeHistory();el('aiGenerationStatus').hidden=true;render();persist();return true;}
-  function titleModel(model){const labels={'MiniMax-M4':'M4','MiniMax-M3.1-Flash-Preview':'M3.1 Flash','MiniMax-M3':'M3','MiniMax-M2.7':'M2.7','deepseek-v4-flash-vision-exp':'Flash Vision'};return labels[model]||model||'尚未配置';}
+  function titleModel(model){const labels={'DeepSeek-Flash':'DeepSeek V4.1 Flash','MiniMax-M4':'M4','MiniMax-M3.1-Flash-Preview':'M3.1 Flash','MiniMax-M3':'M3','MiniMax-M2.7':'M2.7','deepseek-v4-flash-vision-exp':'Flash Vision'};return labels[model]||model||'尚未配置';}
   function renderHistory(){const holder=el('conversationList');holder.innerHTML='';const q=el('conversationSearch').value.trim().toLowerCase();const list=state.conversations.filter(c=>(c.title+' '+c.turns.map(t=>t.text).join(' ')).toLowerCase().includes(q)).slice().sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));
    if(!list.length){const p=document.createElement('p');p.textContent=q?'没有匹配的会话。':'还没有创作会话。';holder.appendChild(p);return;}
    list.forEach(c=>{const row=document.createElement('div');row.className='conversation-history-row';const b=document.createElement('button');b.className='conversation-history-item'+(c.id===state.activeConversationId?' selected':'');b.disabled=busy();const title=document.createElement('b');title.textContent=c.title;const meta=document.createElement('small');meta.textContent=c.versions.length+' 个版本 · '+new Date(c.updatedAt).toLocaleDateString('zh-CN');b.append(title,meta);b.onclick=()=>switchConversation(c.id);const remove=document.createElement('button');remove.className='icon-button';remove.textContent='×';remove.setAttribute('aria-label','删除会话 '+c.title);remove.disabled=busy();remove.onclick=()=>{if(busy())return;const accepted=typeof global.confirm!=='function'||global.confirm('删除会话「'+c.title+'」及其本机版本记录？\n已保存的作品和槽位草稿会保留。');if(!accepted)return;state.conversations=state.conversations.filter(item=>item!==c);options.onConversationDeleted?.(c);if(state.activeConversationId===c.id){state.activeConversationId=state.conversations[0]?.id||null;if(!state.activeConversationId){const empty=fresh();state.conversations.push(empty);state.activeConversationId=empty.id;}}render();persist();};row.append(b,remove);holder.append(row);});
@@ -281,10 +281,11 @@
    const model=saved?providerName(saved.provider)+' · '+titleModel(saved.model):defaultLabel;
    const issue=managed?ai.getConnectionIssue?.()||'':'';
    const badge=el('aiModelBadge');
-   if(saved?.hasKey===false)badge.textContent=model+' · 未配置';
-   else if(managed&&saved?.serverReady===false)badge.textContent=model+' · 环境未就绪';
-   else badge.textContent=issue&&!saved?'MiniMax · 暂不可用':model;
-   badge.title=issue||saved?.model||'配置创作服务与模型';
+   const shortModel=saved?.model==='DeepSeek-Flash'?titleModel(saved.model):model;
+   if(saved?.hasKey===false)badge.textContent=shortModel+' · 未配置';
+   else if(managed&&saved?.serverReady===false)badge.textContent=shortModel+' · 环境未就绪';
+   else badge.textContent=issue&&!saved?'MiniMax · 暂不可用':shortModel;
+   badge.title=issue||(saved?model:'配置创作服务与模型');
    const hint=el('aiSendHint');
    if(c&&!canGenerate(c))hint.textContent='当前会话已达 12 个版本或 60 条消息，请新建对话继续创作。';
    else if(issue)hint.textContent=issue;

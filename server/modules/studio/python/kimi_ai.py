@@ -24,7 +24,7 @@ BASE_URLS = {
     "minimax": ("https://api.minimax.cn/v1", "https://api.minimax.io/v1"),
     "deepseek": ("https://api.deepseek.com", "https://api.deepseek.com/v1"),
 }
-DEFAULT_MODELS = {"kimi-code": "k3", "kimi-open": "kimi-k3", "minimax": "MiniMax-M4", "deepseek": "deepseek-flash"}
+DEFAULT_MODELS = {"kimi-code": "k3", "kimi-open": "kimi-k3", "minimax": "DeepSeek-Flash", "deepseek": "deepseek-flash"}
 PROVIDER_NAMES = {"kimi-code": "Kimi Code", "kimi-open": "Kimi", "minimax": "MiniMax", "deepseek": "DeepSeek"}
 USER_AGENT = "CyberboardStudio/1.0.0-rc.2"
 # SSE overhead is not recipe size. DeepSeek emits many small thinking deltas;
@@ -41,7 +41,7 @@ REQUEST_RE = re.compile(r"^[A-Za-z0-9_-]{1,80}$")
 def supports_images(provider, model):
     # Unknown new-provider IDs are text-only until their capability is verified.
     if provider == "minimax":
-        return model in ("MiniMax-M4", "MiniMax-M3", "MiniMax-M3.1-Flash", "MiniMax-M3.1-Flash-Preview")
+        return model in ("DeepSeek-Flash", "MiniMax-M4", "MiniMax-M3", "MiniMax-M3.1-Flash", "MiniMax-M3.1-Flash-Preview")
     if provider == "deepseek":
         return model in ("deepseek-flash", "deepseek-v4-flash-vision-exp")
     return provider in ("kimi-code", "kimi-open")
@@ -238,7 +238,8 @@ def usage_values(value):
 class AIClient:
     def __init__(self, config, *, progress=None, opener=None, timeout=300):
         self.config = config
-        self.label = PROVIDER_NAMES[config.provider]
+        self.label = ("DeepSeek" if config.provider == "minimax" and config.model == "DeepSeek-Flash"
+                      else PROVIDER_NAMES[config.provider])
         self.progress = progress or (lambda stage, message: None)
         self.opener = opener or urllib.request.build_opener(
             urllib.request.HTTPSHandler(context=ssl.create_default_context()), NoRedirects())
@@ -310,14 +311,17 @@ class AIClient:
             payload["reasoning_effort"] = "high"
         elif self.config.provider == "minimax":
             payload.pop("max_tokens")
-            payload.update(max_completion_tokens=16000, reasoning_split=True,
-                           stream_options={"include_usage": True})
+            payload.update(max_completion_tokens=16000, stream_options={"include_usage": True})
+            # M Plan routes DeepSeek through MiniMax. Its reasoning_content
+            # is separate from content without the legacy reasoning_split flag.
+            if self.config.model != "DeepSeek-Flash":
+                payload["reasoning_split"] = True
             # M4 and M3.1 require thinking and default to max effort.
             # Use a bounded budget for these short recipes, including thinking.
             # https://platform.minimax.cn/docs/api-reference/text-openai-api
             if self.config.model == "MiniMax-M3":
                 payload["thinking"] = {"type": "disabled"}
-            elif self.config.model == "MiniMax-M4":
+            elif self.config.model in ("DeepSeek-Flash", "MiniMax-M4"):
                 payload.update(max_completion_tokens=24000, reasoning_effort="low")
             elif self.config.model in ("MiniMax-M3.1-Flash", "MiniMax-M3.1-Flash-Preview"):
                 payload.update(max_completion_tokens=24000, reasoning_effort="medium")

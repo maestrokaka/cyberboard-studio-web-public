@@ -23,8 +23,10 @@ class FixtureStream:
     def __init__(self, *recipes):
         self.recipes = iter(recipes)
         self.requests = []
+        self.urls = []
 
     def open(self, request, timeout):
+        self.urls.append(request.full_url)
         self.requests.append(json.loads(request.data))
         events = [
             {"choices": [{"delta": {"reasoning_content": "fixture draft"}, "finish_reason": None}]},
@@ -59,18 +61,39 @@ class RepairProgressTests(unittest.TestCase):
         self.assertFalse(result["repaired"])
         self.assertEqual(self.stages, INITIAL_STAGES)
         payload, = opener.requests
-        self.assertEqual(payload["model"], "MiniMax-M4")
+        self.assertEqual(opener.urls, ["https://api.minimax.cn/v1/chat/completions"])
+        self.assertEqual(payload["model"], "DeepSeek-Flash")
+        self.assertEqual(result["provider"], "minimax")
+        self.assertEqual(result["design"]["ai"]["model"], payload["model"])
         self.assertEqual(payload["reasoning_effort"], "low")
-        self.assertTrue(payload["reasoning_split"])
+        self.assertNotIn("reasoning_split", payload)
+        self.assertTrue(payload["stream_options"]["include_usage"])
         self.assertEqual(payload["max_completion_tokens"], 24000)
         self.assertNotIn("thinking", payload)
+
+    def test_subscription_reference_image_uses_minimax_format(self):
+        from PIL import Image
+        from ai_images import normalize
+
+        raw = io.BytesIO()
+        Image.new("RGB", (32, 32), "cyan").save(raw, format="PNG")
+        opener = FixtureStream(recipe(True))
+        generate({**REQUEST, "images": [normalize(raw.getvalue())]}, opener=opener)
+        payload, = opener.requests
+        self.assertEqual(payload["model"], "DeepSeek-Flash")
+        image, = [part["image_url"] for message in payload["messages"]
+                  if isinstance(message["content"], list) for part in message["content"]
+                  if part["type"] == "image_url"]
+        self.assertEqual(image["detail"], "default")
+        self.assertTrue(image["url"].startswith("data:image/jpeg;base64,"))
 
     def test_quality_retry_keeps_every_step_in_repair_phase(self):
         opener = FixtureStream(recipe(False), recipe(True))
         result = generate(REQUEST, progress=self.progress, opener=opener)
         self.assertTrue(result["repaired"])
         self.assertEqual(self.stages, INITIAL_STAGES + REPAIR_STAGES)
-        self.assertEqual(len(opener.requests), 2)
+        self.assertEqual([r["model"] for r in opener.requests], ["DeepSeek-Flash"] * 2)
+        self.assertEqual(opener.urls, ["https://api.minimax.cn/v1/chat/completions"] * 2)
 
     def test_second_quality_failure_stops_after_repair(self):
         opener = FixtureStream(recipe(False), recipe(False))

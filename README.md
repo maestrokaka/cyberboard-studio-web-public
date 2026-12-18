@@ -25,7 +25,7 @@ v0.2.7 加深了三款星之卡比灯效的粉色和轮廓，压暗拖尾并保�
 
 ## 启用 AI 创作（可选）
 
-公开版不附带密钥。「AI 创作」使用 MiniMax M4，支持新建灯效和基于已有作品修改。要启用此功能，请在启动服务的终端中准备 Python 3.10 或更高版本和 Pillow。
+公开版不附带密钥。从 v0.2.8 起，「AI 创作」通过 [MiniMax M Plan](https://platform.minimax.cn/docs/m-plan/intro) 调用 DeepSeek V4.1 Flash（`DeepSeek-Flash`），支持文字、参考图和基于已有作品修改。使用 MiniMax 中国区订阅密钥，旧会话保留原模型记录。要启用此功能，请在启动服务的终端中准备 Python 3.10 或更高版本和 Pillow。
 
 ```sh
 python3 -m venv .venv

@@ -8,7 +8,7 @@
   deepseek:['https://api.deepseek.com','https://api.deepseek.com/v1']
  };
  const HARDWARE_ACTIONS=new Set(['detect','readConfiguration','confirmDeviceBaseline','keymap','keymapCatalog','keymapPlan','plan','builtInPlan','initializePlan','execute','restorePlan','setTime','history','r6AudioStatus','r6AudioSet','r6AudioCalibrate','r6KeymapRead','r6KeymapPlan','r6KeymapExecute','importDeviceBaseline','clearImportedDeviceBaseline','disconnectDevice','exportDeviceBaseline']);
- const DEFAULTS={'kimi-code':'k3','kimi-open':'kimi-k3',minimax:'MiniMax-M4',deepseek:'deepseek-flash'};
+ const DEFAULTS={'kimi-code':'k3','kimi-open':'kimi-k3',minimax:'DeepSeek-Flash',deepseek:'deepseek-flash'};
  const LOCAL_MUTATIONS=new Set(['saveWorkspace','saveAISettings','generateAI','testAIConnection','setAppearance','importWorkspace','applyWorkspaceImport','audioTestStart','audioTestStop','audioTestCancel']);
  const copy=value=>value===undefined?undefined:JSON.parse(JSON.stringify(value));
  const object=value=>!!value&&typeof value==='object'&&!Array.isArray(value);
@@ -216,7 +216,7 @@
   require(/^[A-Za-z0-9._:-]{1,128}$/.test(model),'模型名称格式无效。','ai_invalid_config');
   return {provider,baseUrl,model};
  }
- function supportsImages(p){return ['kimi-code','kimi-open'].includes(p.provider)||p.provider==='minimax'&&['MiniMax-M4','MiniMax-M3','MiniMax-M3.1-Flash-Preview'].includes(p.model)||p.provider==='deepseek'&&['deepseek-flash','deepseek-v4-flash-vision-exp'].includes(p.model);}
+ function supportsImages(p){return ['kimi-code','kimi-open'].includes(p.provider)||p.provider==='minimax'&&['DeepSeek-Flash','MiniMax-M4','MiniMax-M3','MiniMax-M3.1-Flash-Preview'].includes(p.model)||p.provider==='deepseek'&&['deepseek-flash','deepseek-v4-flash-vision-exp'].includes(p.model);}
  function safe(value,secrets=[]){
   if(Array.isArray(value))return value.map(v=>safe(v,secrets));
   if(object(value)){const result={};for(const [key,v] of Object.entries(value))if(!['apikey','api_key','authorization','password','credential'].includes(key.toLowerCase()))result[key]=safe(v,secrets);return result;}

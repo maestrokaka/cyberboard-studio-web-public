@@ -6,13 +6,13 @@
   'minimax':{china:'https://api.minimax.cn/v1',global:'https://api.minimax.io/v1'},
   'deepseek':{china:'https://api.deepseek.com',global:'https://api.deepseek.com/v1'}
  };
- const defaults={'kimi-code':'k3','kimi-open':'kimi-k3',minimax:'MiniMax-M4',deepseek:'deepseek-flash'};
+ const defaults={'kimi-code':'k3','kimi-open':'kimi-k3',minimax:'DeepSeek-Flash',deepseek:'deepseek-flash'};
  const models={'kimi-code':['k3','k3-256k','kimi-for-coding','kimi-for-coding-highspeed'],'kimi-open':['kimi-k3'],minimax:[defaults.minimax,'MiniMax-M3.1-Flash-Preview','MiniMax-M3','MiniMax-M2.7'],deepseek:['deepseek-flash','deepseek-v4-pro','deepseek-v4-flash-vision-exp']};
  const labels={'kimi-code':'Kimi Code','kimi-open':'Kimi',minimax:'MiniMax',deepseek:'DeepSeek'};
- const notes={'kimi-code':'Kimi Code 使用会员编程配额，需遵守官方客户端接入限制。接口拒绝时可以改用开放平台。','kimi-open':'Kimi 开放平台使用独立 API Key 和 API 额度，与 Code 会员密钥分开。',minimax:'MiniMax 开放平台使用独立 API Key。M4 支持参考图。M3.1 Flash Preview 仅限具备 MPlan / Coding Plan 权限的账户。',deepseek:'DeepSeek 使用独立 API Key。Flash 支持参考图；V4 Pro 用于文字创作。模型可用性以账户权限为准。'};
+ const notes={'kimi-code':'Kimi Code 使用会员编程配额，需遵守官方客户端接入限制。接口拒绝时可以改用开放平台。','kimi-open':'Kimi 开放平台使用独立 API Key 和 API 额度，与 Code 会员密钥分开。',minimax:'MiniMax 订阅通过 DeepSeek V4.1 Flash 支持文字和参考图创作。',deepseek:'DeepSeek 使用独立 API Key。Flash 支持参考图；V4 Pro 用于文字创作。模型可用性以账户权限为准。'};
  function providerName(provider){return labels[provider]||'AI';}
  function isAIWork(design){return ['kimi-ai','minimax-ai','deepseek-ai','ai-generated'].includes(design?.origin);}
- function supportsImages(value){if(typeof value?.supportsImages==='boolean')return value.supportsImages;const model=value?.model||defaults[value?.provider];return value?.provider==='kimi-code'||value?.provider==='kimi-open'?true:value?.provider==='minimax'?['MiniMax-M4','MiniMax-M3','MiniMax-M3.1-Flash-Preview'].includes(model):value?.provider==='deepseek'?['deepseek-flash','deepseek-v4-flash-vision-exp'].includes(model):false;}
+ function supportsImages(value){if(typeof value?.supportsImages==='boolean')return value.supportsImages;const model=value?.model||defaults[value?.provider];return value?.provider==='kimi-code'||value?.provider==='kimi-open'?true:value?.provider==='minimax'?['DeepSeek-Flash','MiniMax-M4','MiniMax-M3','MiniMax-M3.1-Flash-Preview'].includes(model):value?.provider==='deepseek'?['deepseek-flash','deepseek-v4-flash-vision-exp'].includes(model):false;}
  function create(options){
   const {$,api,native,state,M,navigate,status,toast,onBusy,acceptDesign}=options;
   const managed=global.STUDIO_WEB_EDITION===true;

@@ -4,7 +4,14 @@ const { webcrypto } = require('node:crypto');
 require('../client/public/studio/browser-adapter.js');
 require('../client/public/studio/chat-client.js');
 require('../client/public/studio/studio-model.js');
-const { create } = globalThis.StudioBrowserAdapterCore;
+const { create, configuration, supportsImages } = globalThis.StudioBrowserAdapterCore;
+
+const subscription = configuration({ provider: 'minimax' });
+assert.deepEqual(subscription, {
+  provider: 'minimax', model: 'DeepSeek-Flash', baseUrl: 'https://api.minimax.cn/v1',
+});
+assert.equal(supportsImages(subscription), true);
+assert.equal(supportsImages({ ...subscription, model: 'MiniMax-M4' }), true);
 
 const copy = value => structuredClone(value);
 const model = { validate() {} };

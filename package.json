@@ -1,6 +1,6 @@
 {
   "name": "cyberboard-studio-web-public",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "private": true,
   "flags": {
     "supportBusinessUser": true,

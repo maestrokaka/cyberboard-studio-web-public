@@ -17,7 +17,7 @@ import type {
 const MAX_REQUEST_BYTES: number = 8 * 1024 * 1024;
 const MAX_OUTPUT_BYTES: number = 4 * 1024 * 1024;
 const DEFAULT_PROVIDER: string = 'minimax';
-const DEFAULT_MODEL: string = 'MiniMax-M4';
+const DEFAULT_MODEL: string = 'DeepSeek-Flash';
 const TERMINAL_TTL_MS: number = 120_000;
 
 interface PythonRuntime {
